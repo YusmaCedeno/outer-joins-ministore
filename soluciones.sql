@@ -55,6 +55,8 @@ ORDER BY v.venta_id;
 --  Los productos sin ventas presentan NULL en las columnas de ventas.
 --  Las ventas sin producto en catálogo presentan NULL en las columnas de productos.
 --  COALESCE permite mostrar el producto_id disponible de cualquiera de las dos tablas.
+--  Conclusion: La consulta permite realizar una auditoría integral del catálogo y las ventas, identificando productos sin movimientos comerciales 
+--  y posibles inconsistencias en los registros de ventas.
 -- Consulta:
 SELECT
 COALESCE(p.producto_id, v.producto_id) AS producto_id,
